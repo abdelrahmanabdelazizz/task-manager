@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect
 import sqlite3
+import os
 
 app = Flask(__name__)
 
@@ -65,11 +66,6 @@ def delete_task(id):
 
     return redirect("/")
 
-init_db()
-
-if __name__ == "__main__":
-    app.run(debug=True)
-
 @app.route("/edit/<int:id>", methods=["GET", "POST"])
 def edit_task(id):
     conn = sqlite3.connect('tasks.db')
@@ -94,3 +90,9 @@ def edit_task(id):
     conn.close()
 
     return render_template("edit.html", task=task)
+
+init_db()
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
