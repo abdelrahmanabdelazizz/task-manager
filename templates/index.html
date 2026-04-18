@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">Task Manager</div>
+    <div class="menu">
+        <span>Home</span>
+        <span>Tasks</span>
+        <span>Projects</span>
+        <span>Login</span>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <h1>Manage Your Tasks Easily</h1>
+    <p class="subtitle">Organize and track your tasks in one place</p>
+</section>
+
+<!-- Form -->
+<div class="form-container">
+    <form method="POST" action="/add">
+
+        <input type="text" name="title" placeholder="Task Title" required>
+
+        <input type="text" name="due_date" placeholder="Due Date" required>
+
+        <select name="status">
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+        </select>
+
+        <button type="submit">+ Add Task</button>
+
+    </form>
+</div>
+
+<h2 class="task-title">Task List</h2>
+
+<!-- Tasks -->
+<div class="task-container">
+
+{% for task in tasks %}
+<div class="task-card">
+    <h3>{{ task[1] }}</h3>
+    <p>Due: {{ task[2] }}</p>
+    <p class="status">{{ task[3] }}</p>
+
+   <a href="/edit/{{ task[0] }}">
+    <button>Edit</button>
+</a>
+
+<a href="/delete/{{ task[0] }}">
+    <button class="delete-btn">Delete</button>
+</a>
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>
